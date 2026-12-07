@@ -1,0 +1,198 @@
+/* ============ main.css —— 全局：重置、舞台缩放、页面切换、通用着色 ============ */
+:root{
+  --stage-w: 1920px;
+  --stage-h: 1080px;
+  --scale: 1;
+  --paper: #FBF7F1;
+  --paper-2: #F6F2EC;
+  --ink: #1C2230;
+  --ink-soft: #5A6472;
+  --ink-faint: rgba(28,34,48,.46);
+
+  --mood-angry: #FFB4B4;
+  --mood-happy: #FFE08A;
+  --mood-calm: #A8E6CF;
+  --mood-down: #A9C9F5;
+  --mood-blue: #CFC9DD;
+  --mood: var(--mood-calm);
+
+  --bubble-hover-scale: 1.5;
+
+  --font-ui: "Microsoft YaHei", "微软雅黑", "PingFang SC", "Hiragino Sans GB", sans-serif;
+  --font-hand: "KaiTi", "楷体", "STKaiti", "Kaiti SC", "Songti SC", serif;
+
+  /* 素材路径集中在此，替换同名文件即生效 */
+  --art-cloud: url("../美术素材/page2-选择心情/云朵.png");
+  --art-p1-kid: url("../美术素材/page1-初始页面/小孩.png");
+}
+
+*{ box-sizing: border-box; }
+html, body{ margin:0; padding:0; height:100%; }
+body{
+  font-family: var(--font-ui);
+  color: var(--ink);
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%, #FEFBF6 0%, #F8F2E9 46%, #F1E8DC 100%);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+button{ font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+button:focus-visible{ outline: 2px dashed rgba(28,34,48,.45); outline-offset: 4px; }
+img{ display: block; }
+
+/* ---------- 舞台：固定 1920×1080，按窗口等比缩放并始终居中 ---------- */
+/* 注意：不要用 grid/flex 居中。比舞台小的窗口里，隐式轨道会溢出，
+   place-items 只管元素在轨道内居中、管不了轨道在容器内居中，舞台就会跑到右下角。
+   改为「绝对定位到 50%/50% + translate(-50%,-50%)」，缩放绕自身中心，与溢出无关。 */
+.viewport{
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+.stage{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--stage-w);
+  height: var(--stage-h);
+  transform: translate(-50%, -50%) scale(var(--scale));
+  transform-origin: center center;
+  overflow: visible;
+}
+
+/* ---------- 页面切换 ---------- */
+.page{
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .42s ease, visibility .42s;
+}
+.page.is-active{
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.page.is-active > *{
+  animation: page-rise .5s cubic-bezier(.22,.68,.36,1) both;
+}
+@keyframes page-rise{
+  from{ translate: 0 14px; }
+  to{ translate: 0 0; }
+}
+
+/* ---------- 页面背景占位图：换同名文件即可换成真实背景 ---------- */
+.page-bg,
+.fs-bg{
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* ---------- 线稿着色通用件 A：底色 × 原图 multiply，再用 alpha 轮廓裁切 ---------- */
+.art-tint{
+  background-color: var(--tint-c, transparent);
+  background-image: var(--tint-src);
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  -webkit-mask-image: var(--tint-src);
+  mask-image: var(--tint-src);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.no-mask{
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* ---------- 线稿着色通用件 B：纯色填充 + 线稿叠加两层 ----------
+   比 blend 版更稳：填充层只做 mask，不再混 blend；
+   线稿单独一层 <img>，白底被填充色替代、黑线保持。 */
+.cloud-icon{ position: relative; display: block; isolation: isolate; }
+.cloud-icon-fill{
+  position: absolute;
+  inset: 0;
+  background-color: var(--tint-c, #A8E6CF);
+  -webkit-mask-image: var(--art-cloud);
+  mask-image: var(--art-cloud);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  transition: background-color .3s ease;
+}
+.cloud-icon img{
+  position: relative;
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: multiply;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 同一件着色法，但颜色与图片由 JS 直接写到元素上（inline url() 以文档为基准）。
+   用于「每格心情不同」的日历图标，避免 CSS 变量里的 url() 被解析到 css/ 目录。 */
+.mood-icon{
+  background-size: 100% 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-blend-mode: multiply;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* ---------- 提示气泡 / 存储提示 ---------- */
+.tooltip{
+  position: absolute;
+  z-index: 90;
+  max-width: 320px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  background: rgba(28,34,48,.92);
+  color: #FFF9EF;
+  font-size: 13px;
+  line-height: 1.55;
+  white-space: pre-line;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, -100%);
+  transition: opacity .18s ease;
+  box-shadow: 0 6px 18px rgba(28,34,48,.22);
+}
+.tooltip.is-on{ opacity: 1; }
+
+.storage-note{
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(28,34,48,.08);
+  color: var(--ink-soft);
+  font-size: 13px;
+  z-index: 80;
+}

@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>音乐疗愈 · 今日心情</title>
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+<div class="viewport">
+  <main class="stage" id="stage">
+
+    <!-- ===================== page1 初始页 ===================== -->
+    <section class="page" id="page1" data-page="1">
+      <img class="page-bg" src="美术素材/背景/背景_page1.png" alt="">
+      <img class="p1-title" src="美术素材/page1-初始页面/大标题（记录感受.PNG" alt="">
+      <img class="p1-kid" src="美术素材/page1-初始页面/小孩.png" alt="">
+      <div class="p1-bubble p1-bubble--sm" aria-hidden="true">
+        <img src="美术素材/page1-初始页面/情绪泡泡_小.png" alt="">
+      </div>
+      <button class="p1-bubble p1-bubble--lg" id="bubbleLg" aria-label="点一下泡泡，开始选择今天的心情">
+        <img src="美术素材/page1-初始页面/情绪泡泡_大.png" alt="">
+      </button>
+      <img class="p1-hintart" src="美术素材/page1-初始页面/提示语_01.png" alt="点一下泡泡，开始今天的心情">
+    </section>
+
+    <!-- ===================== page2 选择心情 ===================== -->
+    <section class="page" id="page2" data-page="2">
+      <img class="page-bg" src="美术素材/背景/背景_page2.png" alt="">
+      <div class="p2-cloudwrap" id="cloudWrap">
+        <button class="p2-cloud" id="cloudBtn" aria-label="滚动滚轮切换心情，点击云朵进入歌单">
+          <img class="p2-cloud-art" id="cloudArt" src="美术素材/page2-选择心情/云朵.png" alt="">
+        </button>
+        <div class="p2-dots" id="moodDots" aria-hidden="true"></div>
+        <div class="p2-moodname" id="moodName">平静</div>
+      </div>
+
+      <div class="p2-box">
+        <img class="p2-box-art" src="美术素材/page2-选择心情/说明框_01.png" alt="">
+        <img class="p2-line p2-line--1" src="美术素材/page2-选择心情/线条一（细短.PNG" alt="">
+        <img class="p2-line p2-line--2" src="美术素材/page2-选择心情/线条二（较长.PNG" alt="">
+        <img class="p2-line p2-line--3" src="美术素材/page2-选择心情/线条一（细短.PNG" alt="">
+        <img class="p2-line p2-line--4" src="美术素材/page2-选择心情/线条二（较长.PNG" alt="">
+        <p class="p2-cap p2-cap--1">选择你的今日情绪</p>
+        <p class="p2-cap p2-cap--2">音乐正在路上</p>
+        <div class="p2-guide">
+          <p>上下滚动鼠标滚轮：切换今天的心情</p>
+          <p>选好了，就点一下云朵：进入你的歌单 →</p>
+        </div>
+      </div>
+
+      <img class="p2-hand p2-hand--l" src="美术素材/page2-选择心情/手_01.png" alt="">
+      <img class="p2-hand p2-hand--r" src="美术素材/page2-选择心情/手_01.png" alt="">
+    </section>
+
+    <!-- ===================== page3 选歌听歌 ===================== -->
+    <section class="page" id="page3" data-page="3">
+      <img class="page-bg" src="美术素材/背景/背景_page3.png" alt="">
+      <div class="p3-board">
+        <img class="p3-board-art" src="美术素材/page3-选歌听歌/歌曲推荐板.png" alt="">
+        <div class="p3-cols" id="songCols"></div>
+      </div>
+      <img class="p3-kid" src="美术素材/page3-选歌听歌/小女孩装饰.PNG" alt="">
+      <img class="p3-choosing" src="美术素材/page3-选歌听歌/选择音乐文字（新增.PNG" alt="CHOOSING MUSIC">
+
+      <div class="p3-player" id="player" aria-hidden="true">
+        <div class="p3-disc">
+          <img class="p3-disc-art" src="美术素材/page3-选歌听歌/播放器_黑胶碟片_01.png" alt="">
+          <img class="p3-disc-cover" id="coverArt" alt="">
+        </div>
+        <div class="p3-capsule">
+          <img class="p3-capsule-art" src="美术素材/page3-选歌听歌/播放器_外框_01.png" alt="">
+          <div class="p3-actions">
+            <button class="p3-iconbtn" id="p3Play" aria-label="播放"><img src="美术素材/page3-选歌听歌/播放键_01.png" alt=""></button>
+            <button class="p3-iconbtn" id="p3Pause" aria-label="暂停"><img src="美术素材/page3-选歌听歌/暂停键_01.png" alt=""></button>
+          </div>
+          <div class="p3-meta">
+            <p class="p3-title" id="p3Title">—</p>
+            <p class="p3-sub" id="p3Sub">—</p>
+            <p class="p3-time" id="p3Time">00:00 / 00:00</p>
+          </div>
+          <button class="p3-fsbtn" id="p3Fs" aria-label="放大播放器"><img src="美术素材/_占位图/放大按钮_占位.svg" alt=""></button>
+        </div>
+      </div>
+
+      <p class="p3-hint" id="p3Hint">点任意曲目开始播放 · 右上角出现播放器</p>
+    </section>
+
+    <!-- ===================== page4 记录日记 ===================== -->
+    <section class="page" id="page4" data-page="4">
+      <img class="page-bg" src="美术素材/背景/背景_page4.png" alt="">
+      <img class="p4-kid" src="美术素材/page3-选歌听歌/小女孩装饰.PNG" alt="">
+      <div class="p4-cloud"><img src="美术素材/page2-选择心情/云朵.png" alt=""></div>
+      <div class="p4-diary">
+        <img class="p4-diary-art" src="美术素材/page4-记录日记/日记框_01.png" alt="">
+        <h2 class="p4-title">日记</h2>
+        <img class="p4-titleline" src="美术素材/page4-记录日记/日记线_短_01.png" alt="">
+        <p class="p4-meta" id="p4Meta">2026年11月20日 · 开心</p>
+        <div class="p4-body" id="p4Body" contenteditable="true" spellcheck="false"
+             data-placeholder="今天的心情，慢慢写下来就好……"></div>
+        <p class="p4-tip">可直接打字 · Ctrl+Z 撤回 · Ctrl+C/V 复制粘贴</p>
+        <button class="p4-back" id="p4Back" aria-label="返回播放器">
+          <img src="美术素材/_占位图/后退按钮_占位.svg" alt="">
+        </button>
+        <button class="p4-save" id="p4Save">
+          <img src="美术素材/_占位图/保存今日心情_占位.svg" alt="">
+          <span>保存今日心情</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================== page5 查看日历 ===================== -->
+    <section class="page" id="page5" data-page="5">
+      <img class="page-bg" src="美术素材/背景/背景_page5.png" alt="">
+      <img class="p5-hand p5-hand--l" src="美术素材/page2-选择心情/手_01.png" alt="">
+      <img class="p5-hand p5-hand--r" src="美术素材/page2-选择心情/手_01.png" alt="">
+      <div class="p5-board" id="p5Board" role="button" tabindex="0" aria-label="点日历，查看全年心情">
+        <img class="p5-board-art" src="美术素材/page5-查看日历/日历_01.png" alt="">
+        <div class="p5-gridart" aria-hidden="true"></div>
+        <div class="p5-grid" id="p5Grid"></div>
+        <p class="p5-hint">点日历，看这一年 →</p>
+      </div>
+      <p class="p5-thanks">Thank You.</p>
+    </section>
+
+    <!-- ===================== page6 日历详情 ===================== -->
+    <section class="page" id="page6" data-page="6">
+      <img class="page-bg" src="美术素材/背景/背景_page6.png" alt="">
+      <div class="p6-sheet">
+        <img class="p6-sheet-art" src="美术素材/page6-日历详情/日历外框.png" alt="">
+        <h2 class="p6-title">2026 · 心情日历</h2>
+        <button class="p6-close" id="p6Close" aria-label="关闭，回到选歌页">
+          <img src="美术素材/_占位图/关闭按钮_占位.svg" alt="">
+        </button>
+        <div class="p6-months" id="p6Months"></div>
+        <div class="p6-tools">
+          <button id="p6Seed">填充演示数据</button>
+          <span>·</span>
+          <button id="p6Clear">清空记录</button>
+        </div>
+        <div class="p6-zoom" id="p6Zoom" aria-hidden="true">
+          <div class="p6-zoom-card">
+            <button class="p6-zoom-close" id="p6ZoomClose" aria-label="关闭当月放大">
+              <img src="美术素材/_占位图/关闭按钮_占位.svg" alt="">
+            </button>
+            <div class="p6-zoom-body" id="p6ZoomBody"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== page3-2 全屏当前歌曲 ===================== -->
+    <div class="fullscreen" id="fullscreen" aria-hidden="true">
+      <img class="fs-bg" src="美术素材/背景/背景_全屏.png" alt="">
+      <canvas id="rain"></canvas>
+      <button class="fs-shrink" id="fsShrink" aria-label="缩小，回到歌单">
+        <img src="美术素材/_占位图/缩小按钮_占位.svg" alt="">
+      </button>
+      <div class="fs-center">
+        <div class="fs-disc">
+          <img class="fs-disc-art" src="美术素材/page3-选歌听歌/播放器_黑胶碟片_01.png" alt="">
+          <img class="fs-disc-cover" id="fsCover" alt="">
+        </div>
+        <p class="fs-title" id="fsTitle">还没有选歌</p>
+        <p class="fs-lyric" id="fsLyric">风把云吹低了一点，雨在轻轻数着拍子。</p>
+        <div class="fs-actions">
+          <button class="fs-iconbtn" id="fsPlay" aria-label="播放"><img src="美术素材/page3-选歌听歌/播放键_01.png" alt=""></button>
+          <button class="fs-iconbtn" id="fsPause" aria-label="暂停"><img src="美术素材/page3-选歌听歌/暂停键_01.png" alt=""></button>
+        </div>
+      </div>
+      <button class="fs-diary" id="fsDiary">
+        <img src="美术素材/_占位图/日记本图标_占位.svg" alt="">
+        <span>写点什么</span>
+      </button>
+    </div>
+
+    <div class="tooltip" id="tooltip"></div>
+    <p class="storage-note" id="storageNote" hidden>当前为临时模式：刷新后记录会丢失</p>
+  </main>
+</div>
+
+<audio id="music" preload="auto"></audio>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fullscreen.js"></script>
+<script src="js/calendar.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
